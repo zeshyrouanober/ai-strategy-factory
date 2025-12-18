@@ -55,18 +55,25 @@ BASE_TEMPLATE = """
     <title>{{ title }} - AI Strategy Factory</title>
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --primary-light: #dbeafe;
+            /* BRAND COLORS */
+            --primary: #172530;       /* Brand Navy */
+            --primary-dark: #0f1820;  /* Darker Navy */
+            --accent: #E21D47;        /* Spanish Crimson */
+            --accent-dark: #c01538;   /* Darker Crimson */
+            --silver: #E0E0E0;        /* Christmas Silver */
+            
+            /* UI COLORS */
             --bg: #f8fafc;
             --card: #ffffff;
-            --text: #1e293b;
+            --text: #172530;          /* Use Navy for text */
             --text-secondary: #64748b;
             --border: #e2e8f0;
+            
+            /* STATE COLORS */
             --success: #22c55e;
             --success-light: #dcfce7;
             --warning: #f59e0b;
-            --error: #ef4444;
+            --error: #E21D47;         /* Use Crimson for errors */
         }
 
         * {
@@ -90,21 +97,31 @@ BASE_TEMPLATE = """
         }
 
         header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            background: var(--primary);
             color: white;
-            padding: 1.5rem 0;
+            padding: 1rem 0;
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border-bottom: 4px solid var(--accent); /* Crimson underline */
         }
 
         header .container {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
         }
 
-        header h1 {
-            font-size: 1.5rem;
-            font-weight: 600;
+        /* LOGO STYLING */
+        header .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        header .logo-img {
+            height: 40px;
+            width: auto;
+            display: block;
         }
 
         header a {
@@ -124,12 +141,13 @@ BASE_TEMPLATE = """
             padding: 2rem;
             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
             margin-bottom: 1.5rem;
+            border-top: 3px solid var(--primary); /* Navy accent on cards */
         }
 
         .card h2 {
             font-size: 1.25rem;
             margin-bottom: 1rem;
-            color: var(--text);
+            color: var(--primary);
         }
 
         .form-group {
@@ -138,9 +156,9 @@ BASE_TEMPLATE = """
 
         .form-group label {
             display: block;
-            font-weight: 500;
+            font-weight: 600;
             margin-bottom: 0.5rem;
-            color: var(--text);
+            color: var(--primary);
         }
 
         .form-group small {
@@ -161,8 +179,8 @@ BASE_TEMPLATE = """
 
         input[type="text"]:focus, textarea:focus, select:focus {
             outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--primary-light);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(226, 29, 71, 0.1);
         }
 
         textarea {
@@ -173,20 +191,21 @@ BASE_TEMPLATE = """
         .btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 0.5rem;
             padding: 0.75rem 1.5rem;
-            background: var(--primary);
+            background: var(--accent); /* Crimson Buttons */
             color: white;
             border: none;
             border-radius: 8px;
             font-size: 1rem;
-            font-weight: 500;
+            font-weight: 600;
             cursor: pointer;
             transition: background 0.15s, transform 0.1s;
         }
 
         .btn:hover {
-            background: var(--primary-dark);
+            background: var(--accent-dark);
         }
 
         .btn:active {
@@ -223,12 +242,13 @@ BASE_TEMPLATE = """
         }
 
         .radio-option:hover {
-            border-color: var(--primary-light);
+            border-color: var(--accent);
+            background: #fff5f7;
         }
 
         .radio-option.selected {
-            border-color: var(--primary);
-            background: var(--primary-light);
+            border-color: var(--accent);
+            background: #fff0f2;
         }
 
         .radio-option input {
@@ -238,6 +258,7 @@ BASE_TEMPLATE = """
         .radio-option h4 {
             font-size: 1rem;
             margin-bottom: 0.25rem;
+            color: var(--primary);
         }
 
         .radio-option p {
@@ -260,6 +281,7 @@ BASE_TEMPLATE = """
         .progress-header h2 {
             font-size: 1.75rem;
             margin-bottom: 0.5rem;
+            color: var(--primary);
         }
 
         .progress-header p {
@@ -283,8 +305,8 @@ BASE_TEMPLATE = """
         }
 
         .phase-item.active {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--primary-light);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(226, 29, 71, 0.1);
         }
 
         .phase-item.completed {
@@ -309,7 +331,7 @@ BASE_TEMPLATE = """
         }
 
         .phase-item.active .phase-icon {
-            background: var(--primary);
+            background: var(--accent);
             color: white;
             animation: pulse 1.5s infinite;
         }
@@ -352,7 +374,7 @@ BASE_TEMPLATE = """
 
         .progress-fill {
             height: 100%;
-            background: var(--primary);
+            background: var(--accent);
             border-radius: 3px;
             transition: width 0.3s;
         }
@@ -366,8 +388,8 @@ BASE_TEMPLATE = """
         .spinner {
             width: 20px;
             height: 20px;
-            border: 2px solid var(--border);
-            border-top-color: var(--primary);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
         }
@@ -392,6 +414,7 @@ BASE_TEMPLATE = """
             height: fit-content;
             position: sticky;
             top: 1rem;
+            border-top: 3px solid var(--primary);
         }
 
         .sidebar h3 {
@@ -425,7 +448,7 @@ BASE_TEMPLATE = """
 
         .nav-list a:hover {
             background: var(--bg);
-            color: var(--primary);
+            color: var(--accent);
         }
 
         .nav-list a.active {
@@ -448,7 +471,7 @@ BASE_TEMPLATE = """
         }
 
         .download-btn:hover {
-            background: var(--primary);
+            background: var(--accent);
             color: white;
         }
 
@@ -466,9 +489,9 @@ BASE_TEMPLATE = """
         }
 
         /* Markdown content styling */
-        .markdown-content h1 { font-size: 1.75rem; margin-top: 0; margin-bottom: 1rem; }
-        .markdown-content h2 { font-size: 1.5rem; margin-top: 2rem; margin-bottom: 0.75rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
-        .markdown-content h3 { font-size: 1.25rem; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+        .markdown-content h1 { font-size: 1.75rem; margin-top: 0; margin-bottom: 1rem; color: var(--primary); }
+        .markdown-content h2 { font-size: 1.5rem; margin-top: 2rem; margin-bottom: 0.75rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; color: var(--primary); }
+        .markdown-content h3 { font-size: 1.25rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--accent); }
         .markdown-content h4 { font-size: 1.1rem; margin-top: 1.25rem; margin-bottom: 0.5rem; }
 
         .markdown-content p { margin-bottom: 1rem; }
@@ -496,6 +519,7 @@ BASE_TEMPLATE = """
         .markdown-content th {
             background: var(--bg);
             font-weight: 600;
+            color: var(--primary);
         }
 
         .markdown-content tr:nth-child(even) {
@@ -508,10 +532,11 @@ BASE_TEMPLATE = """
             border-radius: 4px;
             font-family: 'Monaco', 'Menlo', monospace;
             font-size: 0.875em;
+            color: var(--accent);
         }
 
         .markdown-content pre {
-            background: #1e293b;
+            background: var(--primary);
             color: #e2e8f0;
             padding: 1rem;
             border-radius: 8px;
@@ -526,10 +551,13 @@ BASE_TEMPLATE = """
         }
 
         .markdown-content blockquote {
-            border-left: 4px solid var(--primary);
+            border-left: 4px solid var(--accent);
             padding-left: 1rem;
             margin: 1rem 0;
             color: var(--text-secondary);
+            background: #fff5f7;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
         }
 
         .markdown-content hr {
@@ -578,6 +606,7 @@ BASE_TEMPLATE = """
             background: var(--card);
             border-radius: 8px;
             margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
         }
 
         .stat-item {
@@ -616,13 +645,14 @@ BASE_TEMPLATE = """
         }
 
         .company-card:hover {
-            border-color: var(--primary);
+            border-color: var(--accent);
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
 
         .company-info h3 {
             font-size: 1.1rem;
             margin-bottom: 0.25rem;
+            color: var(--primary);
         }
 
         .company-info p {
@@ -660,7 +690,9 @@ BASE_TEMPLATE = """
 <body>
     <header>
         <div class="container">
-            <a href="/"><h1>AI Strategy Factory</h1></a>
+            <a href="/" class="logo-container">
+                <img src="https://storage.googleapis.com/msgsndr/b17H9oWDbOh07ygUe3gg/media/67bcfbfbea8e6056a4b8a875.png" alt="Logo" class="logo-img">
+            </a>
             <nav>
                 <a href="/">New Analysis</a>
             </nav>
