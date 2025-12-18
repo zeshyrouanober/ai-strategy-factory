@@ -6,7 +6,9 @@ tqdm>=4.66.0
 
 # AI Strategy Factory dependencies
 pydantic>=2.0.0
-perplexityai>=0.1.0
+# perplexityai is often unstable/wrapper dependent. 
+# If your local build works, keep it. If Railway fails, comment this out and rely on httpx.
+perplexityai>=0.1.0 
 
 # Document generation
 python-docx>=1.1.0
@@ -15,6 +17,7 @@ python-pptx>=0.6.23
 # Web application
 flask>=3.0.0
 markdown>=3.5.0
+gunicorn>=21.2.0  # Added for Production Stability
 
 # Utilities
 httpx>=0.26.0

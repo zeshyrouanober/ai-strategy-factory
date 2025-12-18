@@ -1,0 +1,1 @@
+web: python -m strategy_factory.webapp --port $PORT --host 0.0.0.0
